@@ -18,10 +18,18 @@ document.head.insertAdjacentHTML('beforeend','<style>body{overflow-x:hidden}.day
 const events=[...document.querySelectorAll('#day1 .event')];
 const set=(i,t,n,d,c)=>{const e=events[i];e.querySelector('.time').textContent=t;e.querySelector('.activity').innerHTML='<b>'+n+'</b><span>'+d+'</span>';e.querySelector('.cost').textContent=c};
 set(0,'07:00 — 09:00','Hà Nội → Ý Yên','Di chuyển về nhà tại Ý Yên; thời gian là dự trù, nên linh hoạt theo tình hình giao thông','—');
-set(1,'09:00 — 10:00','Ý Yên → Hang Múa · ăn sáng','Di chuyển qua TP Ninh Bình; ăn sáng gọn trên đường hoặc gần điểm tham quan','25.000đ');
-set(2,'10:00 — 12:00','Hang Múa · điểm cao nhất','Leo núi, chụp ảnh và nghỉ chân; nên mang nước','150.000đ');
-set(3,'12:00 — 14:15','Về Ý Yên · ăn trưa · nghỉ tại nhà','Từ Hang Múa về nhà, ăn trưa và nghỉ ngơi; không phát sinh chi phí chỗ ở','50.000đ');
-set(4,'14:15 — 17:30','Ý Yên → Tam Cốc · dạo chơi & cà phê','Dành khoảng 40–45 phút di chuyển; không đi thuyền · đi bộ ngắm cảnh làng quê','35.000đ');
+set(1,'09:00 — 09:30','Ăn sáng & chuẩn bị tại Ý Yên','Ăn nhẹ, thay đồ và mang nước trước khi đi Hang Múa','25.000đ');
+set(2,'09:30 — 12:00','Ý Yên → Hang Múa · tham quan','Khoảng 40–45 phút di chuyển; ưu tiên leo núi trước giữa trưa','150.000đ');
+set(3,'12:00 — 14:30','Về Ý Yên · ăn trưa · nghỉ tại nhà','Từ Hang Múa về nhà, ăn trưa và nghỉ; không phát sinh chi phí chỗ ở','50.000đ');
+set(4,'14:30 — 17:30','Ý Yên → Tam Cốc · dạo chơi & cà phê','Đi buổi chiều dịu hơn; không đi thuyền · đi bộ ngắm cảnh làng quê','35.000đ');
 set(5,'18:00 — 21:30','Ăn tối & Phố cổ Hoa Lư','Từ Tam Cốc về trung tâm, ăn tối rồi dạo phố cổ khi đèn đã lên','90.000đ');
-document.querySelector('#day1 .info p').textContent='Xuất phát từ Hà Nội lúc 07:00, về Ý Yên khoảng 09:00 rồi tiếp tục tới Hang Múa. Buổi trưa quay về nhà tại Ý Yên để ăn và nghỉ, không cần nhận phòng.';
+document.querySelector('#day1 .info p').textContent='Xuất phát từ Hà Nội lúc 07:00, về Ý Yên khoảng 09:00. Sáng đi Hang Múa, buổi trưa về nhà nghỉ, chiều mới đi Tam Cốc để tránh nắng.';
+const dayTwoEvents=[...document.querySelectorAll('#day2 .event')];
+const setDayTwo=(i,t,n,d,c)=>{const e=dayTwoEvents[i];e.querySelector('.time').textContent=t;e.querySelector('.activity').innerHTML='<b>'+n+'</b><span>'+d+'</span>';e.querySelector('.cost').textContent=c};
+setDayTwo(0,'07:00 — 07:45','Ý Yên → chùa Bích Động','Ăn sáng tại nhà hoặc mang theo đồ ăn nhẹ để đi sớm','25.000đ');
+setDayTwo(1,'07:45 — 08:45','Chùa Bích Động','Tham quan sớm, ánh sáng đẹp và vắng hơn','—');
+setDayTwo(2,'09:15 — 10:45','Tuyệt Tình Cốc · Động Am Tiên','Dành 30 phút di chuyển từ Bích Động; ngắm hồ và chụp ảnh','100.000đ');
+setDayTwo(3,'11:00 — 13:30','Cố đô Hoa Lư · ăn trưa · cà phê','Tham quan đền vua Đinh – Lê, ăn trưa rồi nghỉ chân ngắn','95.000đ');
+setDayTwo(4,'13:30 — 15:00','Trở về Ý Yên','Chủ động rời điểm cuối để về nhà đúng 15:00','—');
+document.querySelector('#day2 .info p').textContent='Tuyến đi một chiều, hạn chế quay đầu: Ý Yên → Bích Động → Am Tiên → Cố đô Hoa Lư → Ý Yên. Kết thúc tại nhà lúc khoảng 15:00.';
 </script>
