@@ -21,7 +21,7 @@ set(0,'07:00 — 09:00','Hà Nội → Ý Yên','Di chuyển về nhà tại Ý 
 set(1,'09:00 — 09:30','Ăn sáng & chuẩn bị tại Ý Yên','Ăn nhẹ, thay đồ và mang nước trước khi đi Hang Múa','25.000đ');
 set(2,'09:30 — 12:00','Ý Yên → Hang Múa · tham quan','Khoảng 40–45 phút di chuyển; ưu tiên leo núi trước giữa trưa','150.000đ');
 set(3,'12:00 — 14:30','Về Ý Yên · ăn trưa · nghỉ tại nhà','Từ Hang Múa về nhà, ăn trưa và nghỉ; không phát sinh chi phí chỗ ở','50.000đ');
-set(4,'14:30 — 17:30','Ý Yên → Tam Cốc · dạo chơi & cà phê','Đi buổi chiều dịu hơn; không đi thuyền · đi bộ ngắm cảnh làng quê','35.000đ');
+set(4,'14:30 — 17:30','Ý Yên → Tam Cốc · tham quan & cà phê','Đã cộng vé Tam Cốc 250.000đ và cà phê; xác minh lại loại vé tại quầy nếu không đi đò','285.000đ');
 set(5,'18:00 — 21:30','Ăn tối & Phố cổ Hoa Lư','Từ Tam Cốc về trung tâm, ăn tối rồi dạo phố cổ khi đèn đã lên','90.000đ');
 document.querySelector('#day1 .info p').textContent='Xuất phát từ Hà Nội lúc 07:00, về Ý Yên khoảng 09:00. Sáng đi Hang Múa, buổi trưa về nhà nghỉ, chiều mới đi Tam Cốc để tránh nắng.';
 const dayTwoEvents=[...document.querySelectorAll('#day2 .event')];
@@ -32,6 +32,16 @@ setDayTwo(2,'09:15 — 10:45','Tuyệt Tình Cốc · Động Am Tiên','Dành 3
 setDayTwo(3,'11:00 — 13:30','Cố đô Hoa Lư · ăn trưa · cà phê','Tham quan đền vua Đinh – Lê, ăn trưa rồi nghỉ chân ngắn','95.000đ');
 setDayTwo(4,'13:30 — 15:00','Trở về Ý Yên','Chủ động rời điểm cuối để về nhà đúng 15:00','—');
 document.querySelector('#day2 .info p').textContent='Tuyến đi một chiều, hạn chế quay đầu: Ý Yên → Bích Động → Am Tiên → Cố đô Hoa Lư → Ý Yên. Kết thúc tại nhà lúc khoảng 15:00.';
+document.querySelector('#day1 .total b').textContent='600.000đ';
+document.querySelector('#chi-phi .number').innerHTML='850<span>.000đ / người</span>';
+const budgetRows=[...document.querySelectorAll('#chi-phi .expense')];
+budgetRows[0].querySelector('span:last-child').textContent='520.000đ';
+budgetRows[0].querySelector('.bar i').style.width='61%';
+budgetRows[1].querySelector('.bar i').style.width='28%';
+budgetRows[2].querySelector('.bar i').style.width='8%';
+budgetRows[3].querySelector('span:first-child').textContent='Gửi xe & dự phòng';
+budgetRows[3].querySelector('span:last-child').textContent='30.000đ';
+budgetRows[3].querySelector('.bar i').style.width='4%';
 </script>
 <script>
 document.head.insertAdjacentHTML('beforeend', '<style>.tickets{margin:90px 0;padding:38px;border:1px solid var(--line);border-radius:25px;background:#fff}.tickets .ticketnote{max-width:720px;color:#64756b;margin:0 0 25px}.ticketgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.ticket{padding:20px;border-radius:16px;background:#f7f8f4;border:1px solid #e8eee8}.ticket b{display:block;font:600 22px "Playfair Display";margin-bottom:5px}.ticket p{font-size:12px;color:#68786e;min-height:38px;margin:0 0 14px}.ticket a{display:inline-flex;border-radius:99px;padding:9px 13px;background:#173d2d;color:#fff;text-decoration:none;font-size:11px;font-weight:700}.ticket.muted a{background:#e8eee7;color:#355445}@media(max-width:760px){.tickets{padding:24px 18px;margin:65px 0}.ticketgrid{grid-template-columns:1fr}}</style>');
