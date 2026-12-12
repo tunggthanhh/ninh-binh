@@ -17,11 +17,11 @@
 document.head.insertAdjacentHTML('beforeend','<style>body{overflow-x:hidden}.daygrid>*{min-width:0}.timeline,.activity{min-width:0}.timeline .event{grid-template-columns:86px minmax(0,1fr) auto}@media(max-width:760px){.timeline .event{grid-template-columns:67px minmax(0,1fr)}}</style>');
 const events=[...document.querySelectorAll('#day1 .event')];
 const set=(i,t,n,d,c)=>{const e=events[i];e.querySelector('.time').textContent=t;e.querySelector('.activity').innerHTML='<b>'+n+'</b><span>'+d+'</span>';e.querySelector('.cost').textContent=c};
-set(0,'07:30 — 08:15','Di chuyển Ý Yên → Hang Múa','Qua TP Ninh Bình; dự trù 40–45 phút, cộng thời gian gửi xe','—');
-set(1,'08:15 — 08:45','Ăn sáng gần Hang Múa','Ăn gọn để vào điểm tham quan sớm, tránh nắng','25.000đ');
-set(2,'08:45 — 11:00','Hang Múa · điểm cao nhất','Leo núi, chụp ảnh và nghỉ chân; nên mang nước','150.000đ');
-set(3,'11:00 — 14:30','Ăn trưa · nhận phòng · nghỉ','Di chuyển về khu Tam Cốc, ăn trưa và nghỉ ngơi','50.000đ');
+set(0,'07:00 — 09:00','Hà Nội → Ý Yên','Di chuyển về nhà tại Ý Yên; thời gian là dự trù, nên linh hoạt theo tình hình giao thông','—');
+set(1,'09:00 — 10:00','Ý Yên → Hang Múa · ăn sáng','Di chuyển qua TP Ninh Bình; ăn sáng gọn trên đường hoặc gần điểm tham quan','25.000đ');
+set(2,'10:00 — 12:00','Hang Múa · điểm cao nhất','Leo núi, chụp ảnh và nghỉ chân; nên mang nước','150.000đ');
+set(3,'12:00 — 14:30','Ăn trưa · nhận phòng · nghỉ','Di chuyển về khu Tam Cốc, ăn trưa và nghỉ ngơi','50.000đ');
 set(4,'14:30 — 17:30','Dạo Tam Cốc & cà phê','Không đi thuyền · đi bộ ngắm cảnh làng quê','35.000đ');
 set(5,'18:00 — 22:00','Ăn tối & Phố cổ Hoa Lư','Từ Tam Cốc về trung tâm; đến phố cổ khi đèn đã lên','90.000đ');
-document.querySelector('#day1 .info p').textContent='Xuất phát từ Ý Yên lúc 07:30. Nhà cách TP Ninh Bình khoảng 15 km; ưu tiên đi thẳng Hang Múa buổi sớm để tránh nắng và đông người.';
+document.querySelector('#day1 .info p').textContent='Xuất phát từ Hà Nội lúc 07:00, về Ý Yên khoảng 09:00 rồi tiếp tục tới Hang Múa. Lịch trình có chừa thời gian cho bữa sáng và gửi xe.';
 </script>
