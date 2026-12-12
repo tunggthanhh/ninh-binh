@@ -1,0 +1,17 @@
+{
+  "day1": [
+    {"time":"07:00 — 09:00","title":"Hà Nội → Ý Yên","note":"Di chuyển về nhà tại Ý Yên; linh hoạt theo tình hình giao thông","cost":"—"},
+    {"time":"09:00 — 09:30","title":"Ăn sáng & chuẩn bị tại Ý Yên","note":"Ăn nhẹ, thay đồ và mang nước trước khi đi Hang Múa","cost":"25.000đ"},
+    {"time":"09:30 — 12:00","title":"Ý Yên → Hang Múa · tham quan","note":"Khoảng 40–45 phút di chuyển; ưu tiên leo núi trước giữa trưa","cost":"150.000đ"},
+    {"time":"12:00 — 14:30","title":"Về Ý Yên · ăn trưa · nghỉ tại nhà","note":"Từ Hang Múa về nhà, ăn trưa và nghỉ; không phát sinh chi phí chỗ ở","cost":"50.000đ"},
+    {"time":"14:30 — 17:30","title":"Ý Yên → Tam Cốc · tham quan & cà phê","note":"Đã cộng vé Tam Cốc 250.000đ và cà phê; xác minh lại loại vé tại quầy nếu không đi đò","cost":"285.000đ"},
+    {"time":"18:00 — 21:30","title":"Ăn tối & Phố cổ Hoa Lư","note":"Từ Tam Cốc về trung tâm, ăn tối rồi dạo phố cổ khi đèn đã lên","cost":"90.000đ"}
+  ],
+  "day2": [
+    {"time":"07:00 — 07:45","title":"Ý Yên → chùa Bích Động","note":"Ăn sáng tại nhà hoặc mang theo đồ ăn nhẹ để đi sớm","cost":"25.000đ"},
+    {"time":"07:45 — 08:45","title":"Chùa Bích Động","note":"Tham quan sớm, ánh sáng đẹp và vắng hơn","cost":"—"},
+    {"time":"09:15 — 10:45","title":"Tuyệt Tình Cốc · Động Am Tiên","note":"Dành 30 phút di chuyển từ Bích Động; ngắm hồ và chụp ảnh","cost":"100.000đ"},
+    {"time":"11:00 — 13:30","title":"Cố đô Hoa Lư · ăn trưa · cà phê","note":"Tham quan đền vua Đinh – Lê, ăn trưa rồi nghỉ chân ngắn","cost":"95.000đ"},
+    {"time":"13:30 — 15:00","title":"Trở về Ý Yên","note":"Chủ động rời điểm cuối để về nhà đúng 15:00","cost":"—"}
+  ]
+}

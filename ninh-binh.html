@@ -46,7 +46,8 @@ budgetRows[3].querySelector('.bar i').style.width='4%';
 <script>
 (() => {
   document.head.insertAdjacentHTML('beforeend', '<style>.planner{margin:85px 0;border-radius:25px;padding:clamp(22px,4vw,42px);background:#edf3ed}.planner-top{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}.planner select,.planner input{font:13px "Be Vietnam Pro";color:#183229;background:#fff;border:1px solid #cfdbd1;border-radius:9px;padding:9px 10px;width:100%}.planner select{max-width:150px}.edit-row{display:grid;grid-template-columns:120px 1.15fr 1.35fr 105px auto;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid #d5e0d6}.edit-row:last-child{border:0}.edit-row button{width:32px;height:32px;border:0;border-radius:8px;background:#f7dddd;color:#9a4141;font-size:17px;cursor:pointer}.planner-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.planner button.action{border:0;border-radius:99px;padding:11px 16px;cursor:pointer;font:700 12px "Be Vietnam Pro";background:#173d2d;color:#fff}.planner button.secondary{background:#fff;color:#355445;border:1px solid #c7d6c9}.planner-note{font-size:11px;color:#6c7d72;margin:14px 0 0}@media(max-width:760px){.planner-top{align-items:start;flex-direction:column}.edit-row{grid-template-columns:1fr 1fr}.edit-row input:nth-child(2),.edit-row input:nth-child(3){grid-column:span 2}.edit-row button{grid-column:2;justify-self:end}}</style>');
-  document.querySelector('#ve-online').insertAdjacentHTML('afterend', '<section class="planner" id="tuy-chinh"><div class="planner-top"><div><div class="kicker">Cùng lên kế hoạch</div><h2 class="title">Tùy chỉnh lịch trình.</h2></div><select id="edit-day" aria-label="Chọn ngày"><option value="day1">Ngày 1</option><option value="day2">Ngày 2</option></select></div><div id="edit-rows"></div><div class="planner-actions"><button class="action" id="add-event">+ Thêm hoạt động</button><button class="action" id="save-plan">Lưu thay đổi</button><button class="action secondary" id="reset-plan">Khôi phục lịch gốc</button></div><p class="planner-note">Thay đổi được lưu trên trình duyệt hiện tại. Gửi link website sẽ không tự đồng bộ lịch đã sửa sang thiết bị khác.</p></section>');
+  document.querySelector('#lich-trinh').insertAdjacentHTML('afterend', '<section class="planner" id="tuy-chinh"><div class="planner-top"><div><div class="kicker">Cùng lên kế hoạch</div><h2 class="title">Tùy chỉnh lịch trình.</h2></div><select id="edit-day" aria-label="Chọn ngày"><option value="day1">Ngày 1</option><option value="day2">Ngày 2</option></select></div><div id="edit-rows"></div><div class="planner-actions"><button class="action" id="add-event">+ Thêm hoạt động</button><button class="action" id="save-plan">Lưu thay đổi</button><button class="action secondary" id="reset-plan">Khôi phục lịch gốc</button></div><p class="planner-note">Thay đổi được lưu trên trình duyệt hiện tại. Gửi link website sẽ không tự đồng bộ lịch đã sửa sang thiết bị khác.</p></section>');
+  document.querySelector('.planner-actions').insertAdjacentHTML('beforeend', '<button class="action secondary" id="download-json">Tải JSON</button>');
   const key = 'ninh-binh-custom-itinerary-v1';
   const timelineData = id => [...document.querySelectorAll('#' + id + ' .event')].map(row => ({ time: row.querySelector('.time').textContent, title: row.querySelector('.activity b').textContent, note: row.querySelector('.activity span').textContent, cost: row.querySelector('.cost').textContent }));
   const original = { day1: timelineData('day1'), day2: timelineData('day2') };
@@ -69,7 +70,16 @@ budgetRows[3].querySelector('.bar i').style.width='4%';
     const button = document.querySelector('#save-plan'); button.textContent = 'Đã lưu ✓'; setTimeout(() => button.textContent = 'Lưu thay đổi', 1600);
   };
   document.querySelector('#reset-plan').onclick = () => { if (confirm('Khôi phục lịch gốc cho trình duyệt này?')) { plans = JSON.parse(JSON.stringify(original)); localStorage.removeItem(key); redrawTimeline('day1'); redrawTimeline('day2'); renderEditor(); } };
+  document.querySelector('#download-json').onclick = () => {
+    const file = new Blob([JSON.stringify(plans, null, 2)], { type: 'application/json' });
+    const link = document.createElement('a'); link.href = URL.createObjectURL(file); link.download = 'lich-trinh-ninh-binh.json'; link.click(); URL.revokeObjectURL(link.href);
+  };
   redrawTimeline('day1'); redrawTimeline('day2'); renderEditor();
+  fetch('./data/itinerary.json').then(response => response.ok ? response.json() : null).then(data => {
+    if (data && !localStorage.getItem(key)) {
+      plans = data; redrawTimeline('day1'); redrawTimeline('day2'); renderEditor();
+    }
+  }).catch(() => {});
 })();
 </script>
 <script>
